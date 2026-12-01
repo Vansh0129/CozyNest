@@ -19,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,12 +34,18 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UserDto signUp(SignUpDto signUpDto) {            //1st time
+
         UserEntity user=userRepo.findByEmail(signUpDto.getEmail()).orElse(null);
+
         if(user!=null) throw new IllegalStateException("User already Exist !");
         user=modelMapper.map(signUpDto,UserEntity.class);
         user.setRoles(List.of(Role.GUEST));
         user.setPassword(passwordEncoder.encode(signUpDto.getPassword()));
         user=userRepo.save(user);
+        if(user.getId()==1) {
+            user.getRoles().add(Role.HOTEL_MANAGER);
+            user=userRepo.save(user);
+        }
         return modelMapper.map(user, UserDto.class);
 
     }

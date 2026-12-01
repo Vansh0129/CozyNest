@@ -20,7 +20,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping()
-    public ResponseEntity getUser(){           //new//Tested
+    public ResponseEntity getUser(){           //Tested
         UpdatedUserDto updateUserDto=userService.getUserData();
         return ResponseEntity.ok(updateUserDto);
     }
