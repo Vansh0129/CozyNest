@@ -17,6 +17,7 @@
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",
+    "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.85.0",
     "react": "^19.2.5",
     "react-day-picker": "^10.0.2",

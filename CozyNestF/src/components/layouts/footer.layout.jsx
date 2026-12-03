@@ -8,9 +8,9 @@ function Footer() {
   return (
     <div className='bg-secondary'>
       <footer className='container '>
-        <div className='grid grid-cols-[repeat(auto-fill,_minmax(190px,1fr))] py-4 gap-6'>
+        <div className='grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] py-4 gap-6'>
           {FOOTER_SECTION.map((sec, index) => (
-            <div key={index} className='' flex flex-col gap-3>
+            <div key={index} className=' flex flex-col gap-3'>
               <h3 className='text-sm font-bold'>{sec.title} </h3>
               <ul className='flex flex-col gap-1'>
                 {sec.links.map((link, i) => (

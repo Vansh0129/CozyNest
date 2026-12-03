@@ -1,0 +1,45 @@
+services:
+  postgresDb:
+    image: postgres:17
+    environment:
+      - POSTGRES_DB=CozyNest
+      - POSTGRES_USER=devTest1
+      - POSTGRES_PASSWORD=devEnv
+    networks:
+      - DevOps_Application_Network
+    volumes:
+      - db-data-postgres:/var/lib/postgresql/data
+
+  webBackend:
+    image: vansh0129/cozynest_backend:0.0.1
+    container_name: SpringWebApp
+    ports:
+      - "8085:8081"
+    depends_on:
+      - postgresDb
+    networks:
+      - DevOps_Application_Network
+    environment:
+      - spring.datasource.url=jdbc:postgresql://postgresDb:5432/CozyNest
+      - spring.datasource.username=devTest1
+      - spring.datasource.password=devEnv
+
+  stripe-webhook:
+    image: stripe/stripe-cli:latest
+    container_name: stripe-webhook
+    command: listen --forward-to host.docker.internal:8085/webhook --skip-verify
+    environment:
+      - STRIPE_API_KEY= ${stripe.secret.key}
+      - STRIPE_DEVICE_NAME=docker-webhook
+    networks:
+      - DevOps_Application_Network
+    depends_on:
+      - webBackend
+    restart: unless-stopped
+
+networks:
+  DevOps_Application_Network:
+    driver: bridge
+
+volumes:
+  db-data-postgres:
